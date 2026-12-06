@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg-canvas: #ffffff;
+  --color-bg-surface: #f5f7f6;
+  --color-bg-input: #f9fafb;
+  --color-bg-pill-inactive: #f3f5f4;
+
+  /* Brand Identity — Martabak Madura MANTAB */
+  --color-primary: #004e2f;
+  --color-primary-hover: #003b23;
+  --color-primary-mid: #0b6e44;
+  --color-primary-soft: #e6f4ed;
+
+  --color-accent: #fbab17;
+  --color-accent-hover: #e59609;
+  --color-accent-soft: #fef6e0;
+
+  --color-cta-dark: #004e2f;
+  --color-text-primary: #1a2420;
+  --color-text-secondary: #6b7b73;
+  --color-text-muted: #94a39c;
+  --color-text-on-accent: #ffffff;
+  --color-border-default: #e5ece8;
+  --color-status-ready: #0d9458;
+  --color-status-soldout: #dc2626;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #eef2ef;
+    color: var(--color-text-primary);
+    font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes successPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes successRingPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+@keyframes checkDraw {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-success-pop {
+  animation: successPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-success-ring {
+  animation: successRingPulse 1.8s ease-out infinite;
+}
+
+.animate-check-draw {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: checkDraw 0.45s ease-out 0.25s forwards;
+}
